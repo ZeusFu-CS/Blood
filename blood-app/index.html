@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>血壓管理 App</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container header-inner">
+      <div class="brand"><h1>血壓管理</h1></div>
+      <button id="themeToggle" aria-label="切換主題" class="theme-toggle">🌙</button>
+    </div>
+  </header>
+  <main class="container">
+    
+    <form id="bpForm" class="card">
+      <div class="row">
+        <label>收縮壓 (mmHg)
+          <input type="number" id="systolic" required min="0" />
+        </label>
+        <label>舒張壓 (mmHg)
+          <input type="number" id="diastolic" required min="0" />
+        </label>
+        <label>脈搏 (bpm)
+          <input type="number" id="pulse" required min="0" />
+        </label>
+      </div>
+
+      <label>用藥情形
+        <select id="medication">
+          <option value="none">無</option>
+          <option value="medicated">已服藥</option>
+          <option value="not_medicated">未服藥</option>
+        </select>
+      </label>
+
+      <label>備註
+        <textarea id="notes" rows="3" placeholder="可選填"></textarea>
+      </label>
+
+      <div class="actions">
+        <button type="submit">新增紀錄</button>
+        <button type="button" id="clearAll" class="secondary">清除全部</button>
+      </div>
+    </form>
+
+    <section class="card" id="recordsSection">
+      <h2>紀錄清單</h2>
+      <ul id="recordsList" class="records"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
